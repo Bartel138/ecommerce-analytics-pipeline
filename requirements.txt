@@ -1,0 +1,31 @@
+# Connexion MySQL & configuration
+sqlalchemy
+pymysql
+cryptography
+python-dotenv
+
+# Manipulation & analyse de données
+pandas
+numpy
+
+# Visualisation
+matplotlib
+seaborn
+plotly
+
+# Machine Learning, Clustering & Prévision
+scikit-learn
+scipy
+statsmodels
+lightgbm
+xgboost
+
+# Analyse textuelle / NLP (avis clients)
+nltk
+
+# Application Data interactive
+streamlit
+
+# Notebooks
+ipykernel
+jupyter

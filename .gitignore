@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Variables d'environnement & secrets
+.env
+
+# Environnement virtuel
+.venv/
