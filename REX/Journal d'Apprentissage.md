@@ -27,3 +27,30 @@
   python -m venv .venv
   .\.venv\Scripts\Activate.ps1
   pip install -r requirements.txt
+
+  ## 8. Configuration des identifiants (`.env` et `.gitignore`)
+- **Pourquoi `.env` ?** Stocker les informations sensibles (hôte, port, utilisateur, mot de passe, nom de la base) en dehors du code source pour éviter de les exposer et faciliter le changement d'environnement. Le fichier `.env` est exclu du suivi Git via `.gitignore`.
+
+## 9. Script de connexion Python (`db_connection.py`)
+- **Code utilisé :**
+  ```python
+  import os
+  from dotenv import load_dotenv
+  from sqlalchemy import create_engine
+  import pandas as pd
+
+  load_dotenv()
+
+  connection_url = (
+      f"mysql+pymysql://{os.getenv('DB_USER')}:{os.getenv('DB_PASSWORD')}"
+      f"@{os.getenv('DB_HOST')}:{os.getenv('DB_PORT')}/{os.getenv('DB_NAME')}"
+  )
+  engine = create_engine(connection_url)
+
+  query = """
+  SELECT DATABASE() AS base_active, COUNT(*) AS nb_clients
+  FROM customer;
+  """
+
+  df_test = pd.read_sql(query, con=engine)
+  print(df_test)
